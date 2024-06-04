@@ -30,7 +30,7 @@ function Get-OarJob {
         # Filter jobs with a specific owner. Use '*' to specify all users.
         [Parameter(ParameterSetName = "Query")][ValidatePattern("\w*")][string]$User = "~",
         # Filter jobs by queue. Use '*' to specify all queues.
-        [Parameter(ParameterSetName = "Query")][ValidateSet("default", "production", "admin", "besteffort", "testing")][string]$Queue,
+        [Parameter(ParameterSetName = "Query")][ArgumentCompletions("default", "production", "admin", "besteffort", "testing")][string]$Queue,
         # Specify a user account that has permission to perform this action. The default is the current user.
         [Parameter()][pscredential]$Credential = $script:currentCredential
     )
@@ -141,7 +141,7 @@ function New-OarJob {
         # A job queue.
         [Parameter()]
         [Alias("q")]
-        [ValidateSet("default", "production", "admin", "besteffort", "testing")]
+        [ArgumentCompletions("default", "production", "admin", "besteffort", "testing", "p1", "p2", "p3", "p4")]
         [string]$Queue = "default",
         # Specify a user account that has permission to perform this action. The default is the current user.
         [Parameter()][pscredential]$Credential = $script:currentCredential
